@@ -344,7 +344,10 @@ export class EssayListComponent {
     [
       ...new Set(
         this.essays()
-          .map((essay) => essay.theme)
+          .flatMap((essay) => [
+            ...(essay.theme ? [essay.theme] : []),
+            ...(essay.categories ?? []),
+          ])
           .filter((theme): theme is string => !!theme),
       ),
     ].sort(),
@@ -353,7 +356,8 @@ export class EssayListComponent {
     const theme = this.selectedTheme();
     const query = this.searchQuery().trim().toLowerCase();
     return this.essays().filter((essay) => {
-      const matchesTheme = !theme || essay.theme === theme;
+      const matchesTheme =
+        !theme || essay.theme === theme || essay.categories?.includes(theme);
       const matchesSearch =
         !query ||
         `${essay.header} ${essay.html}`.toLowerCase().includes(query);

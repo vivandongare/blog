@@ -8,6 +8,7 @@ export interface Essay {
   header: string;
   episodeNumber: number;
   theme?: string;
+  categories?: string[];
   coverImage?: string;
   images?: string[];
   html: string;
