@@ -4,8 +4,8 @@
 
 :root {
     --deep-blue: #0B1F3A;
-    --warm-beige: #F5F2E9;
-    --surface: #FFFEFA;;
+    --brand-blue: #0B1F3A;
+    --on-brand: #F5F2E9;
     --warm-beige: #F5F2E9;
     --surface: #FFFEFA;
     --accent: #B76E45;
@@ -13,6 +13,19 @@
     --deep-blue-hover: #173A33;
     --muted: #68736C;
     --border: #D9DED5;
+}
+
+:root.dark-theme {
+    --deep-blue: #DDE7F3;
+    --brand-blue: #0B1F3A;
+    --on-brand: #F5F2E9;
+    --warm-beige: #111827;
+    --surface: #1B2433;
+    --accent: #E0A17C;
+    --accent-light: #F2C4A5;
+    --deep-blue-hover: #293A50;
+    --muted: #B8C1CC;
+    --border: #394559;
 }
 
 html {
@@ -25,6 +38,7 @@ body {
     color: var(--deep-blue);
     background: var(--warm-beige);
     line-height: 1.6;
+    transition: color .25s ease, background-color .25s ease;
 }
 
 a {
@@ -51,7 +65,7 @@ select:focus-visible {
     top: 0;
     z-index: 100;
     padding: 20px 0;
-    background: var(--deep-blue);
+    background: var(--brand-blue);
     box-shadow: 0 2px 5px rgba(0, 0, 0, .1);
 }
 
@@ -62,7 +76,7 @@ select:focus-visible {
 }
 
 .logo {
-    color: var(--warm-beige);
+    color: var(--on-brand);
     font-size: 18px;
     font-weight: 600;
     letter-spacing: 2px;
@@ -78,13 +92,71 @@ select:focus-visible {
 }
 
 .nav-menu a {
-    color: var(--warm-beige);
+    color: var(--on-brand);
     font-size: 14px;
     text-decoration: none;
 }
 
 .nav-menu a:hover {
     color: var(--accent-light);
+}
+
+.header-theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 12px;
+    border: 0;
+    border-radius: 24px;
+    color: var(--on-brand);
+    background: transparent;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, .25);
+    transition: background-color .2s ease, box-shadow .2s ease;
+}
+
+.header-theme-toggle:hover {
+    background: rgba(255, 255, 255, .08);
+    box-shadow: 0 3px 10px rgba(0, 0, 0, .35);
+}
+
+.header-theme-track {
+    position: relative;
+    display: block;
+    width: 38px;
+    height: 22px;
+    border-radius: 11px;
+    background: #68736C;
+    transition: background-color .2s ease;
+}
+
+.header-theme-thumb {
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    color: #0B1F3A;
+    background: #FFFFFF;
+    font-size: 12px;
+    line-height: 1;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, .35);
+    transition: transform .2s ease;
+}
+
+.header-theme-toggle[aria-pressed="true"] .header-theme-track {
+    background: #8A5537;
+}
+
+.header-theme-toggle[aria-pressed="true"] .header-theme-thumb {
+    transform: translateX(16px);
 }
 
 .hero {
@@ -139,8 +211,8 @@ select:focus-visible {
 }
 
 .btn-primary {
-    color: var(--warm-beige);
-    background: var(--deep-blue);
+    color: var(--on-brand);
+    background: var(--brand-blue);
 }
 
 .btn-primary:hover,
@@ -155,8 +227,8 @@ select:focus-visible {
 }
 
 .btn-white {
-    color: var(--deep-blue);
-    background: var(--surface);
+    color: var(--brand-blue);
+    background: var(--on-brand);
 }
 
 .about,
@@ -217,7 +289,7 @@ select:focus-visible {
     margin: 0 auto 20px;
     overflow: hidden;
     border-radius: 12px;
-    background: var(--deep-blue);
+    background: var(--brand-blue);
 }
 
 .about--standalone .about-portrait img {
@@ -326,8 +398,8 @@ select:focus-visible {
 
 .featured-meta b {
     padding: 4px 10px;
-    color: var(--warm-beige);
-    background: var(--deep-blue);
+    color: var(--on-brand);
+    background: var(--brand-blue);
     border-radius: 3px;
 }
 
@@ -404,8 +476,8 @@ select:focus-visible {
 
 .newsletter {
     padding: 60px 0;
-    color: var(--warm-beige);
-    background: var(--deep-blue);
+    color: var(--on-brand);
+    background: var(--brand-blue);
 }
 
 .newsletter-content {
@@ -432,8 +504,8 @@ select:focus-visible {
 .footer {
     position: relative;
     padding: 60px 0 20px;
-    color: var(--warm-beige);
-    background: var(--deep-blue);
+    color: var(--on-brand);
+    background: var(--brand-blue);
 }
 
 .footer-content {
@@ -447,7 +519,7 @@ select:focus-visible {
 .footer-section a {
     display: block;
     margin-bottom: 8px;
-    color: var(--warm-beige);
+    color: var(--on-brand);
     font-size: 13px;
     text-decoration: none;
     opacity: .8;
@@ -467,7 +539,7 @@ select:focus-visible {
 }
 
 .footer-bottom a {
-    color: var(--warm-beige);
+    color: var(--on-brand);
 }
 
 @media (max-width: 480px) {
@@ -495,8 +567,8 @@ select:focus-visible {
     justify-content: center;
     width: 50px;
     height: 50px;
-    color: var(--warm-beige);
-    background: var(--deep-blue);
+    color: var(--on-brand);
+    background: var(--brand-blue);
     border-radius: 50%;
     text-decoration: none;
 }
@@ -522,8 +594,8 @@ select:focus-visible {
     bottom: 20px;
     z-index: 200;
     padding: 15px 20px;
-    color: var(--warm-beige);
-    background: var(--deep-blue);
+    color: var(--on-brand);
+    background: var(--brand-blue);
     border-radius: 4px;
 }
 

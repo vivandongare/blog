@@ -261,8 +261,8 @@ import { Component, Input } from '@angular/core';
         place-items: center;
         border: 5px solid var(--surface);
         border-radius: 50%;
-        background: var(--deep-blue);
-        color: white;
+        background: var(--brand-blue);
+        color: var(--on-brand);
         font-size: 14px;
         font-weight: 700;
       }

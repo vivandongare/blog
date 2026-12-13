@@ -1,6 +1,14 @@
 <header class="navbar">
-    <div class="container"><a class="logo" routerLink="/">SUNDAR SINGH</a><button class="menu-button" type="button"
-            aria-label="Toggle navigation" (click)="menuOpen.set(!menuOpen())">&#9776;</button>
+    <div class="container"><a class="logo" routerLink="/">SUNDAR SINGH</a>
+        <button class="header-theme-toggle" type="button" (click)="toggleTheme()"
+            [attr.aria-label]="isDark() ? 'Switch to light mode' : 'Switch to dark mode'"
+            [attr.aria-pressed]="isDark()" title="Toggle dark mode">
+            <span class="header-theme-track" aria-hidden="true">
+                <span class="header-theme-thumb">{{ isDark() ? '☀' : '☾' }}</span>
+            </span>
+        </button>
+        <button class="menu-button" type="button" aria-label="Toggle navigation"
+            (click)="menuOpen.set(!menuOpen())">&#9776;</button>
         <nav class="nav-menu" [class.open]="menuOpen()">
             <ul>
                 <li><a routerLink="/" (click)="menuOpen.set(false)">Home</a></li>

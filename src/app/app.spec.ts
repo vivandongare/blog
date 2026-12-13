@@ -30,4 +30,21 @@ describe('App', () => {
     );
     expect(compiled.querySelector('.home-closing a')?.getAttribute('href')).toBe('/contact');
   });
+
+  it('should render and toggle the dark mode switch', async () => {
+    const fixture = TestBed.createComponent(App);
+    await fixture.whenStable();
+    const compiled = fixture.nativeElement as HTMLElement;
+    const button = compiled.querySelector<HTMLButtonElement>('.header-theme-toggle');
+    const wasDark = button?.getAttribute('aria-pressed') === 'true';
+
+    expect(button).toBeTruthy();
+    expect(button?.getAttribute('aria-label')).toContain('dark mode');
+
+    button?.click();
+    fixture.detectChanges();
+
+    expect(document.documentElement.classList.contains('dark-theme')).toBe(!wasDark);
+    expect(button?.getAttribute('aria-pressed')).toBe(String(!wasDark));
+  });
 });

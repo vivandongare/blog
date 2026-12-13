@@ -25,6 +25,7 @@ export class App implements OnInit {
   protected readonly isHome = signal(true);
   protected readonly showBackToTop = signal(false);
   protected readonly backToTopBottom = signal(24);
+  protected readonly isDark = signal(false);
 
   constructor(
     private readonly router: Router,
@@ -34,6 +35,12 @@ export class App implements OnInit {
   }
 
   ngOnInit(): void {
+    const savedTheme = localStorage.getItem('theme');
+    const prefersDark = window.matchMedia?.('(prefers-color-scheme: dark)').matches ?? false;
+    const useDark = savedTheme ? savedTheme === 'dark' : prefersDark;
+    this.isDark.set(useDark);
+    document.documentElement.classList.toggle('dark-theme', useDark);
+
     this.router.events
       .pipe(filter((event): event is NavigationEnd => event instanceof NavigationEnd))
       .subscribe((event) => {
@@ -41,6 +48,13 @@ export class App implements OnInit {
         this.isHome.set(url === '/' || url === '');
       });
     this.isHome.set(this.router.url === '/' || this.router.url === '');
+  }
+
+  protected toggleTheme(): void {
+    const useDark = !this.isDark();
+    this.isDark.set(useDark);
+    document.documentElement.classList.toggle('dark-theme', useDark);
+    localStorage.setItem('theme', useDark ? 'dark' : 'light');
   }
 
   @HostListener('window:scroll')
