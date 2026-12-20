@@ -32,16 +32,16 @@ import { Component } from '@angular/core';
                   linkedin.com/in/rsundarsingh
                 </a>
               </div>
-              <div class="contact-detail">
+              <div class="contact-detail location-detail">
                 <strong>Location</strong>
                 <p>
-                  Based in Bengaluru, India; working with clients in key mining jurisdictions and
+                  Based in Bengaluru, India. Working with clients in key mining jurisdictions and
                   mining-technology hubs worldwide.
                 </p>
               </div>
             </div>
             <p class="confidentiality-note">
-              <strong>Confidentiality:</strong> Client work is confidential; I will sign an NDA
+              <strong>Confidentiality:</strong> Client work is confidential. I will sign an NDA
               before you share anything sensitive.
             </p>
           </aside>
@@ -115,6 +115,10 @@ import { Component } from '@angular/core';
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 24px 40px;
+      }
+
+      .location-detail {
+        grid-column: 1 / -1;
       }
 
       .contact-detail strong,

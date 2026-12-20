@@ -23,6 +23,9 @@ describe('AboutProfileComponent', () => {
     expect(element.textContent).toContain('Contributor to NITI Aayog');
     expect(element.querySelectorAll('.about-career li')).toHaveLength(7);
     expect(element.querySelector('.about-career')?.textContent).toContain('VIMSON Group');
+    expect(element.querySelector('.about-career')?.textContent).toContain(
+      'Chief Technology Officer',
+    );
     expect(element.querySelector('.about-career')?.textContent).toContain('Sundar Singh Advisory');
   });
 });

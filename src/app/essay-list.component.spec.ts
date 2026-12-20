@@ -15,10 +15,10 @@ describe('EssayListComponent', () => {
           provide: EssayService,
           useValue: {
             essays: of([
-              { date: '2026-04-04', episodeNumber: 4, header: 'Fourth', html: '', theme: 'Theme 1' },
-              { date: '2026-03-03', episodeNumber: 3, header: 'Third', html: '', theme: 'Theme 2' },
-              { date: '2026-02-02', episodeNumber: 2, header: 'Second', html: '', theme: 'Theme 1' },
-              { date: '2026-01-01', episodeNumber: 1, header: 'First', html: '', theme: 'Theme 2' },
+              { date: '2026-04-04', episodeNumber: 4, header: 'Fourth', html: '', categories: ['Theme 1'] },
+              { date: '2026-03-03', episodeNumber: 3, header: 'Third', html: '', categories: ['Theme 2'] },
+              { date: '2026-02-02', episodeNumber: 2, header: 'Second', html: '', categories: ['Theme 1'] },
+              { date: '2026-01-01', episodeNumber: 1, header: 'First', html: '', categories: ['Theme 2'] },
             ]),
           },
         },

@@ -14,6 +14,7 @@ describe('ContactComponent', () => {
     expect(element.querySelector('h1')?.textContent).toContain('What decision are you weighing?');
     expect(element.querySelector('form')).toBeNull();
     expect(element.querySelector('a[href="mailto:singhrsundar@gmail.com"]')).toBeTruthy();
+    expect(element.querySelector('.location-detail')).toBeTruthy();
     expect(element.textContent).toContain('Bengaluru, India');
     expect(element.textContent).toContain('I will sign an NDA');
   });

@@ -79,7 +79,11 @@ import { EssayService } from './essay.service';
               </div>
               <div class="essay-list">
                 @for (essay of filteredEssays(); track essay.episodeNumber) {
-                  <a class="essay-list-item" [routerLink]="['/writings', essay.episodeNumber]">
+                  <a
+                    class="essay-list-item"
+                    [routerLink]="['/writings', essay.episodeNumber]"
+                    [state]="{ fromWritings: true }"
+                  >
                     <span>EP{{ essay.episodeNumber }}</span>
                     <h2>{{ essay.header }}</h2>
                     <time [dateTime]="essay.date">{{ essay.date | date: 'MMM d, y' }}</time>
@@ -92,7 +96,11 @@ import { EssayService } from './essay.service';
             } @else {
               <div class="latest-articles-grid">
                 @for (essay of latestEssays(); track essay.episodeNumber) {
-                  <a class="latest-article-card" [routerLink]="['/writings', essay.episodeNumber]">
+                  <a
+                    class="latest-article-card"
+                    [routerLink]="['/writings', essay.episodeNumber]"
+                    [state]="{ fromWritings: true }"
+                  >
                     <span>EP{{ essay.episodeNumber }}</span>
                     <h3>{{ essay.header }}</h3>
                     <time [dateTime]="essay.date">{{ essay.date | date: 'MMM d, y' }}</time>
@@ -344,10 +352,7 @@ export class EssayListComponent {
     [
       ...new Set(
         this.essays()
-          .flatMap((essay) => [
-            ...(essay.theme ? [essay.theme] : []),
-            ...(essay.categories ?? []),
-          ])
+          .flatMap((essay) => essay.categories ?? [])
           .filter((theme): theme is string => !!theme),
       ),
     ].sort(),
@@ -356,8 +361,7 @@ export class EssayListComponent {
     const theme = this.selectedTheme();
     const query = this.searchQuery().trim().toLowerCase();
     return this.essays().filter((essay) => {
-      const matchesTheme =
-        !theme || essay.theme === theme || essay.categories?.includes(theme);
+      const matchesTheme = !theme || essay.categories?.includes(theme);
       const matchesSearch =
         !query ||
         `${essay.header} ${essay.html}`.toLowerCase().includes(query);

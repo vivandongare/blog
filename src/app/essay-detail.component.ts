@@ -1,17 +1,19 @@
 import { Component, inject } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { CommonModule } from '@angular/common';
-import { ActivatedRoute, RouterLink } from '@angular/router';
+import { CommonModule, Location } from '@angular/common';
+import { ActivatedRoute, Router } from '@angular/router';
 import { combineLatest, map } from 'rxjs';
 import { EssayService } from './essay.service';
 
 @Component({
   selector: 'app-essay-detail',
-  imports: [CommonModule, RouterLink],
+  imports: [CommonModule],
   template: `
     <main class="essay-page">
       <div class="container">
-        <a class="back-link" routerLink="/essays">&#8592; All essays</a>
+        <a class="back-link" href="/writings" (click)="returnToWritings($event)">
+          &#8592; All essays
+        </a>
         @if (essay(); as currentEssay) {
           <article class="essay-detail">
             <p class="eyebrow">EP{{ currentEssay.episodeNumber }} / ELEMENTAL PERSPECTIVES</p>
@@ -94,6 +96,8 @@ import { EssayService } from './essay.service';
 })
 export class EssayDetailComponent {
   private readonly route = inject(ActivatedRoute);
+  private readonly location = inject(Location);
+  private readonly router = inject(Router);
   protected readonly essay = toSignal(
     combineLatest([inject(EssayService).essays, this.route.paramMap]).pipe(
       map(([essays, params]) =>
@@ -102,4 +106,18 @@ export class EssayDetailComponent {
     ),
     { initialValue: undefined },
   );
+
+  protected returnToWritings(event: MouseEvent): void {
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
+      return;
+    }
+
+    event.preventDefault();
+    const navigationState = window.history.state as { fromWritings?: boolean } | null;
+    if (navigationState?.fromWritings) {
+      this.location.back();
+    } else {
+      void this.router.navigateByUrl('/writings');
+    }
+  }
 }
