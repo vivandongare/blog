@@ -176,8 +176,16 @@ import { Component } from '@angular/core';
 
       .about-career li {
         position: relative;
+        display: flex;
+        justify-content: flex-end;
         min-width: 0;
-        padding-bottom: 8px;
+        width: 50%;
+        padding-bottom: 4px;
+      }
+
+      .about-career li:nth-child(even) {
+        margin-left: auto;
+        justify-content: flex-start;
       }
 
       .about-career li:last-child {
@@ -187,7 +195,7 @@ import { Component } from '@angular/core';
       .about-career li::before {
         position: absolute;
         top: 14px;
-        left: 50%;
+        left: 100%;
         width: 10px;
         height: 10px;
         transform: translateX(-50%);
@@ -199,38 +207,49 @@ import { Component } from '@angular/core';
       }
 
       .about-career li::after {
-        position: absolute;
-        top: 19px;
-        left: calc(50% - 28px);
-        width: 28px;
+        flex: 0 0 28px;
+        align-self: flex-start;
+        margin-top: 19px;
         border-top: 1px solid var(--accent);
         content: '';
       }
 
       .about-career li:nth-child(even)::after {
-        left: 50%;
+        order: -1;
+      }
+
+      .about-career li:nth-child(even)::before {
+        left: 0;
       }
 
       .career-stop-card {
         display: flex;
         flex-direction: column;
         gap: 2px;
-        width: calc(50% - 28px);
-        padding: 8px 12px 9px;
+        width: fit-content;
+        max-width: calc(100% - 28px);
+        padding: 6px 12px 7px;
         border: 1px solid var(--border);
         border-left: 3px solid var(--accent);
         border-radius: 4px;
         background: var(--surface);
         font-size: 13px;
         line-height: 1.4;
+        text-align: center;
         transition:
           transform 0.2s ease,
           box-shadow 0.2s ease,
           border-color 0.2s ease;
       }
 
+      .about-career li:nth-child(odd) .career-stop-card {
+        width: 274px;
+        border-right: 3px solid var(--accent);
+        border-left: 1px solid var(--border);
+      }
+
       .about-career li:nth-child(even) .career-stop-card {
-        margin-left: auto;
+        width: 284px;
       }
 
       .career-stop-card:hover {
@@ -284,14 +303,32 @@ import { Component } from '@angular/core';
           transform: none;
         }
 
+        .about-career li:nth-child(even)::before {
+          left: -30px;
+        }
+
         .about-career li::after {
           display: none;
         }
 
         .career-stop-card,
+        .about-career li:nth-child(odd) .career-stop-card,
         .about-career li:nth-child(even) .career-stop-card {
           width: 100%;
+          max-width: none;
           margin-left: 0;
+        }
+
+        .about-career li:nth-child(odd) .career-stop-card {
+          border-right: 1px solid var(--border);
+          border-left: 3px solid var(--accent);
+        }
+
+        .about-career li,
+        .about-career li:nth-child(even) {
+          width: 100%;
+          margin-left: 0;
+          justify-content: flex-start;
         }
 
         .career-stop-card {

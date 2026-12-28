@@ -272,7 +272,7 @@ select:focus-visible {
 
 .footer {
     position: relative;
-    padding: 60px 0 20px;
+    padding: 24px 0 12px;
     color: var(--on-brand);
     background: var(--brand-blue);
 }
@@ -280,9 +280,17 @@ select:focus-visible {
 .footer-content {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 40px;
-    padding-bottom: 40px;
+    gap: 20px;
+    padding-bottom: 16px;
     border-bottom: 1px solid rgba(255, 255, 255, .1);
+}
+
+.footer-section h4 {
+    margin: 0 0 4px;
+}
+
+.footer-section p {
+    margin: 0;
 }
 
 .footer-bottom {
