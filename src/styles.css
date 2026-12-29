@@ -279,7 +279,7 @@ select:focus-visible {
 
 .footer-content {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: 1fr;
     gap: 20px;
     padding-bottom: 16px;
     border-bottom: 1px solid rgba(255, 255, 255, .1);
@@ -291,6 +291,7 @@ select:focus-visible {
 
 .footer-section p {
     margin: 0;
+    white-space: nowrap;
 }
 
 .footer-bottom {

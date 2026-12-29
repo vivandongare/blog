@@ -116,6 +116,10 @@ import { Component } from '@angular/core';
   `,
   styles: [
     `
+      .about--standalone {
+        padding: 20px 0 70px;
+      }
+
       .about--standalone .section-header {
         margin-bottom: 42px;
         text-align: left;
@@ -284,6 +288,12 @@ import { Component } from '@angular/core';
 
         .about-career {
           grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .about--standalone {
+          padding-top: 32px;
         }
       }
 
